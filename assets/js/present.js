@@ -22,6 +22,10 @@
 	};
 
 	const ID = /^[A-Za-z0-9_-]+$/;
+	// Module files are always fetched fresh: a local server (python3 -m http.server) sends no cache headers,
+	// so browsers guess, and an edited module could otherwise run with yesterday's css or js (even after Ctrl+F5).
+	const FRESH = { cache: 'no-cache' };
+	const VERSION = '?v=' + Date.now();
 	const ABSOLUTE = /^([a-z][a-z0-9+.-]*:|\/|#)/i;
 
 	const params = new URLSearchParams(location.search);
@@ -91,18 +95,18 @@
 	}
 
 	const getText = async url => {
-		const r = await fetch(url);
+		const r = await fetch(url, FRESH);
 		if (!r.ok) throw new Error('could not load ' + url + ' (' + r.status + ')');
 		return r.text();
 	};
 	const getJSON = async url => JSON.parse(await getText(url));
 	const addStyle = href => new Promise((ok, fail) => {
-		const el = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+		const el = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: href + VERSION });
 		el.onload = ok; el.onerror = () => fail(new Error('could not load ' + href));
 		document.head.append(el);
 	});
 	const addScript = src => new Promise((ok, fail) => {
-		const el = Object.assign(document.createElement('script'), { src, async: false });
+		const el = Object.assign(document.createElement('script'), { src: src + VERSION, async: false });
 		el.onload = ok; el.onerror = () => fail(new Error('could not load ' + src));
 		document.head.append(el);
 	});

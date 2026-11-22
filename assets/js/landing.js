@@ -22,11 +22,11 @@
 
 	// ------------------------------------------------------------------ loading
 	async function init() {
-		const ids = await (await fetch('modules/index.json')).json();
+		const ids = await (await fetch('modules/index.json', { cache: 'no-cache' })).json();
 		const builtin = await Promise.all(ids.map(async id => {
 			const base = 'modules/' + id + '/';
-			const info = await (await fetch(base + 'module.json')).json();
-			const html = await (await fetch(base + (info.slides || 'slides.html'))).text();
+			const info = await (await fetch(base + 'module.json', { cache: 'no-cache' })).json();
+			const html = await (await fetch(base + (info.slides || 'slides.html'), { cache: 'no-cache' })).text();
 			const t = document.createElement('template');
 			t.innerHTML = html;
 			return { id, title: info.title, description: info.description || '', slides: [...t.content.children].filter(e => e.tagName === 'SECTION').length };
