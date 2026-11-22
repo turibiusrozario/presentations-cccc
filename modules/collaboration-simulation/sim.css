@@ -1,0 +1,281 @@
+/* sim.css: the Collaboration Simulation slides (section.sim) and the facilitator tools that sim.js adds
+ * (timers, the Opposition overlay, the settings gear). Sizes are slide pixels (1280 x 720);
+ * text the room must read is at least 38px (28 pt). */
+html:root {
+	/* The card types, as printed on the cards and mats (cards/*.svg) */
+	--sim-p: #3498DB;   /* Progress, a triangle */
+	--sim-f: #2ECC71;   /* Funding, a circle */
+	--sim-m: #9B59B6;   /* Mass Support, a square */
+	--sim-ext: #E67E22; /* External (staff) */
+	--sim-opp: #E74C3C; /* Opposition */
+	--sim-amber: #E67E22;
+	--sim-red: #C0392B;
+	--sim-line: rgba(44, 62, 80, 0.18);
+}
+
+/* ---------------------------------------------------------------- every simulation slide */
+.reveal .slides section.sim {
+	padding: 112px 56px 90px;
+	font-size: 38px;
+	line-height: 1.25;
+	row-gap: 18px;
+}
+.reveal section.sim p { margin: 0; }
+.reveal section.sim ul, .reveal section.sim ol { margin: 0; padding-left: 1.1em; }
+.reveal section.sim li + li { margin-top: 0.35em; }
+
+/* Header: "Collaboration Simulation" left, the stage pill right */
+.reveal section.sim > .sim-header {
+	position: absolute; top: 18px; left: 40px; right: 40px;
+	display: flex; justify-content: space-between; align-items: center;
+	font-size: 26px; font-weight: 600; color: var(--c-midnight);
+}
+.reveal section.sim > .sim-header .pill {
+	padding: 4px 18px; border-radius: 999px;
+	background: var(--c-midnight); color: #fff; font-size: 24px;
+}
+/* Progress bar: 2024 ▸ Debrief ▸ 2025 · 1st half ▸ Meeting ▸ 2025 · 2nd half ▸ Debrief */
+.reveal section.sim > .sim-progress {
+	position: absolute; top: 66px; left: 40px; right: 40px;
+	display: flex; align-items: center; justify-content: center; gap: 6px;
+	margin: 0; padding: 0; list-style: none; font-size: 20px; font-weight: 600;
+}
+.reveal .sim-progress li { margin: 0 !important; padding: 3px 12px; border-radius: 6px; color: rgba(44, 62, 80, 0.45); }
+.reveal .sim-progress li.sep { padding: 0; }
+.reveal .sim-progress li.past { color: rgba(44, 62, 80, 0.75); }
+.reveal .sim-progress li.now { background: var(--c-belize); color: #fff; }
+/* 2025 is one year: its three stages share an underline */
+.reveal .sim-progress li.y2025 { box-shadow: inset 0 -3px 0 rgba(41, 128, 185, 0.35); }
+.reveal .sim-progress li.y2025.now { box-shadow: none; }
+
+.reveal section.sim .sim-h { margin: 0; font-size: 50px; text-align: center; }
+.reveal section.sim-split > .sim-h { flex: 0 0 100%; }
+.reveal section.sim .sim-big { font-size: 56px; }
+.reveal section.sim .sim-line { font-size: 38px; }
+.reveal section.sim > .sim-foot,
+.reveal section.sim > .sim-strip { position: absolute; left: 56px; right: 56px; bottom: 96px; font-size: 26px; opacity: 0.8; }
+.reveal section.sim > .sim-strip {
+	position: static; flex: 0 0 100%; box-sizing: border-box; margin-top: 14px;
+	padding: 8px 16px; border-radius: 8px; background: rgba(41, 128, 185, 0.12); opacity: 1;
+}
+
+/* Badges and cards: P, F, M */
+:is(.reveal, .sim-opp) .badge {
+	display: inline-flex; align-items: center; gap: 0.25em; padding: 0 0.3em; border: 3px solid var(--c); border-radius: 8px;
+	background: #fff; color: var(--c-midnight); font-weight: 700; line-height: 1.3;
+}
+/* The shape printed on the card, in front of the letter */
+:is(.reveal, .sim-opp) .badge::before { content: ""; width: 0.6em; height: 0.6em; background: var(--c); }
+.badge.p::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.badge.f::before { border-radius: 50%; }
+.badge.p { --c: var(--sim-p); }
+.badge.f { --c: var(--sim-f); }
+.badge.m { --c: var(--sim-m); }
+
+/* Two-part slides: blocks side by side, an optional heading on top */
+.reveal .slides section.sim-split { flex-flow: row wrap; align-content: safe center; column-gap: 48px; }
+
+/* ---------------------------------------------------------------- 6: title */
+.reveal section.sim-title h2 { margin: 0; font-size: 72px; }
+.reveal section.sim-title .hook { font-size: 46px; }
+.reveal .fan { display: flex; justify-content: center; margin: 4px 0 14px; }
+.reveal .fan img {
+	height: 200px; margin: 0 -16px; border-radius: 10px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.reveal .fan img:nth-child(1) { transform: rotate(-12deg) translateY(16px); }
+.reveal .fan img:nth-child(2) { position: relative; z-index: 1; }
+.reveal .fan img:nth-child(3) { transform: rotate(12deg) translateY(16px); }
+
+/* ---------------------------------------------------------------- 7: rules + the column diagram */
+.reveal ol.rules { flex: 3 1 0; font-size: 42px; }
+.reveal ol.rules li + li { margin-top: 0.7em; }
+.reveal figure.column-demo { flex: 2 1 0; margin: 0; }
+.reveal .column-demo svg { width: 100%; height: 430px; display: block; overflow: visible; }
+.reveal .column-demo figcaption { font-size: 28px; font-weight: 600; margin-top: 4px; }
+.column-demo .mat { fill: #fff; stroke: var(--sim-line); stroke-width: 2; }
+.column-demo .mat-title { font-size: 24px; font-weight: 600; text-anchor: middle; fill: var(--sim-p); }
+.column-demo .slot-num text { font-size: 34px; font-weight: 700; text-anchor: middle; fill: var(--c-midnight); }
+.column-demo .slot { fill: none; stroke: var(--sim-p); stroke-width: 3; stroke-dasharray: 10 8; }
+.column-demo .slot-label { font-size: 28px; font-weight: 700; text-anchor: middle; fill: var(--sim-p); }
+.column-demo .lock { font-size: 26px; text-anchor: middle; }
+.column-demo .count-ring { fill: none; stroke: var(--sim-opp); stroke-width: 4; }
+.column-demo .pointer-label { font-size: 26px; fill: var(--sim-opp); text-anchor: middle; }
+.column-demo .pointer-label.strong { font-size: 34px; font-weight: 700; }
+
+/* ---------------------------------------------------------------- 8: the four projects */
+.reveal .mats { display: flex; gap: 22px; width: 100%; }
+.reveal .mini-mat {
+	flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+	padding: 18px 12px; border: 2px solid var(--sim-line); border-radius: 14px; background: #fff;
+}
+.reveal .mini-mat .letter { font-size: 84px; line-height: 1; }
+.reveal .mini-mat .name { font-size: 30px; font-weight: 600; line-height: 1.2; min-height: 2.4em; }
+.reveal .mini-mat .badges { display: flex; gap: 8px; font-size: 32px; }
+.reveal .mini-mat small { font-size: 26px; opacity: 0.75; }
+
+/* ---------------------------------------------------------------- 9: 2024 status strip */
+.reveal .status-strip { display: flex; gap: 20px; margin-top: 20px; }
+.reveal .status-strip button {
+	width: 220px; padding: 18px 0; border: 3px solid var(--sim-line); border-radius: 14px;
+	background: #fff; color: var(--c-midnight); font: inherit; font-size: 32px; font-weight: 600; cursor: pointer;
+}
+.reveal .status-strip button span { display: block; font-size: 26px; opacity: 0.6; }
+.reveal .status-strip button.done { background: var(--sim-f); border-color: var(--sim-f); color: #fff; }
+.reveal .status-strip button.done span { opacity: 1; }
+.reveal .elapsed {
+	position: absolute; right: 40px; bottom: 100px; padding: 4px 12px; border-radius: 8px;
+	font-size: 26px; font-variant-numeric: tabular-nums; background: rgba(44, 62, 80, 0.08);
+}
+.reveal .elapsed.late { color: #fff; background: var(--sim-amber); }
+
+/* ---------------------------------------------------------------- inputs (10, 13, 15) */
+.reveal .sim-inputs { flex: 1 1 0; display: grid; gap: 12px 18px; align-items: center; font-size: 30px; }
+.reveal .sim-inputs .head { font-size: 24px; font-weight: 600; opacity: 0.7; text-align: center; }
+.reveal .sim-inputs .table { font-weight: 600; text-align: left; white-space: nowrap; }
+.reveal .sim-inputs input {
+	width: 100%; box-sizing: border-box; padding: 4px 8px; border: 2px solid var(--sim-line); border-radius: 10px;
+	font: inherit; font-size: 38px; font-weight: 700; text-align: center; color: var(--c-midnight); background: #fff;
+	-moz-appearance: textfield; appearance: textfield;
+}
+.reveal .sim-inputs input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.reveal .sim-inputs input:focus { outline: none; border-color: var(--c-belize); }
+.reveal .sim-inputs input.letters { letter-spacing: 0.04em; }
+.reveal .sim-inputs input.letters::placeholder { color: rgba(44, 62, 80, 0.3); font-weight: 400; }
+.reveal .sim-inputs input.bad { border-color: var(--sim-red); }
+
+/* ---------------------------------------------------------------- 10: discussion */
+.reveal .discuss { flex: 1.6 1 0; text-align: left; }
+.reveal .discuss h4 { margin: 0 0 0.3em; font-size: 38px; color: var(--c-belize); text-transform: none; }
+.reveal .discuss ul { font-size: 38px; }
+
+/* ---------------------------------------------------------------- 11: what's new */
+.reveal .slides section.sim-news { padding-top: 102px; row-gap: 8px; }
+.reveal section.sim-news .sim-h { font-size: 46px; }
+.reveal section.sim ol.news { flex: 1 1 0; font-size: 37.5px; line-height: 1.2; }
+.reveal section.sim ol.news li + li { margin-top: 0.25em; }
+.reveal figure.room { flex: 0 0 340px; margin: 0; }
+.reveal figure.room svg { width: 100%; height: auto; display: block; }
+.room .walls { fill: #fff; stroke: var(--sim-line); stroke-width: 3; }
+.room .table { fill: rgba(41, 128, 185, 0.14); stroke: var(--c-belize); stroke-width: 3; }
+.room .table-num { font-size: 30px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: var(--c-midnight); }
+.room .walk { fill: none; stroke: var(--c-midnight); stroke-width: 3; stroke-dasharray: 8 7; }
+.room .emoji { font-size: 40px; text-anchor: middle; dominant-baseline: central; }
+.room .label { font-size: 22px; font-weight: 600; text-anchor: middle; fill: var(--c-midnight); }
+.room .ext { fill: var(--sim-ext); }
+.room .ext-label { font-size: 22px; font-weight: 700; fill: #A04000; text-anchor: middle; }
+.room .column { fill: #fff; stroke: var(--sim-line); stroke-width: 2; }
+.room .ask { fill: none; stroke: var(--sim-ext); stroke-width: 3; stroke-dasharray: 4 6; }
+
+/* ---------------------------------------------------------------- timers (12, 13, 14) */
+.reveal .sim-timer {
+	position: relative; font-size: 200px; font-weight: 700; line-height: 1;
+	font-variant-numeric: tabular-nums; color: var(--c-midnight);
+	padding: 0 24px; border-radius: 24px;
+}
+.reveal .sim-timer.small { font-size: 140px; }
+.reveal .sim-timer .state { position: absolute; left: 0; right: 0; bottom: -0.3em; font-size: 24px; letter-spacing: 0.15em; opacity: 0.6; }
+.reveal .sim-timer.warn { color: var(--sim-amber); }
+.reveal .sim-timer.crit { color: var(--sim-red); }
+.reveal .sim-timer.up { color: #fff; background: var(--sim-red); animation: sim-flash 0.5s steps(1) 6; }
+.reveal .sim-timer.up .digits { font-size: 0.5em; padding: 0.4em 0; display: inline-block; }
+@keyframes sim-flash { 50% { background: transparent; color: var(--sim-red); } }
+
+.reveal ul.reminders {
+	display: grid; grid-template-columns: auto auto; gap: 10px 56px; margin-top: 24px;
+	list-style: none; padding: 0; font-size: 38px; font-weight: 600; text-align: left;
+}
+.reveal ul.reminders li { margin: 0 !important; }
+
+/* ---------------------------------------------------------------- 13: meeting */
+.reveal ul.prompts { width: 100%; font-size: 37.5px; line-height: 1.2; }
+.reveal ul.prompts li + li { margin-top: 0.2em; }
+
+/* ---------------------------------------------------------------- 15: results chart */
+.reveal section.sim figure.chart { flex: 2.2 1 0; margin: 0; }
+.reveal figure.chart svg { width: 100%; height: 380px; display: block; overflow: visible; }
+.chart .grid { stroke: var(--sim-line); stroke-width: 1; }
+.chart .axis { stroke: var(--c-midnight); stroke-width: 2; }
+.chart .bar { fill: var(--c-belize); }
+.chart .bar.early { fill: rgba(41, 128, 185, 0.45); }
+.chart .ref { stroke: var(--c-midnight); stroke-width: 2; stroke-dasharray: 8 6; }
+.chart .ref.full { stroke-dasharray: none; stroke: var(--sim-f); }
+.chart text { fill: var(--c-midnight); }
+.chart .ref-label { font-size: 22px; font-weight: 600; }
+.chart .ref-label.full { fill: var(--sim-f); }
+.chart .value { font-size: 34px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--c-clouds); stroke-width: 8px; stroke-linejoin: round; }
+.chart .x { font-size: 26px; font-weight: 600; text-anchor: middle; }
+.chart .split { font-size: 20px; text-anchor: middle; opacity: 0.75; }
+
+/* ---------------------------------------------------------------- 16: debrief questions */
+/* All questions show; each click highlights the next one and dims the rest */
+.reveal ol.questions { font-size: 37.5px; line-height: 1.2; }
+.reveal ol.questions li + li { margin-top: 0.3em; }
+.reveal .slides section .fragment.q { opacity: 1; visibility: inherit; transition: opacity 0.3s, color 0.3s; }
+.reveal ol.questions:has(.current-fragment) .q { opacity: 0.35; }
+.reveal ol.questions .q.current-fragment { opacity: 1; color: var(--c-belize); font-weight: 600; }
+
+/* ---------------------------------------------------------------- 17: takeaways */
+.reveal ul.takeaways { font-size: 38px; line-height: 1.22; }
+.reveal ul.takeaways li + li { margin-top: 0.45em; }
+
+/* ---------------------------------------------------------------- facilitator tools (outside the slides) */
+.sim-gear {
+	position: fixed; left: 10px; bottom: 10px; z-index: 40; display: none;
+	width: 36px; height: 36px; border: 0; border-radius: 50%; padding: 0;
+	font-size: 22px; line-height: 36px; cursor: pointer;
+	color: var(--c-midnight); background: rgba(255, 255, 255, 0.7); opacity: 0.3; transition: opacity 0.2s;
+}
+.sim-gear:hover, .sim-gear:focus-visible, .sim-gear[aria-expanded="true"] { opacity: 1; }
+body.sim-on .sim-gear { display: block; }
+.sim-settings {
+	position: fixed; left: 10px; bottom: 54px; z-index: 40; width: 340px; max-height: calc(100vh - 80px); overflow: auto;
+	padding: 14px 16px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+	background: #fff; color: var(--c-midnight); font: 15px/1.4 var(--r-main-font, sans-serif);
+}
+.sim-settings h4 { margin: 0 0 6px; font-size: 15px; }
+.sim-settings .seg { display: flex; gap: 6px; margin-bottom: 12px; }
+.sim-settings .seg button {
+	flex: 1; padding: 6px 0; border: 2px solid var(--c-belize); border-radius: 8px;
+	background: #fff; color: var(--c-belize); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.sim-settings .seg button[aria-pressed="true"] { background: var(--c-belize); color: #fff; }
+.sim-settings dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0 0 12px; }
+.sim-settings dt { font-weight: 700; white-space: nowrap; }
+.sim-settings dd { margin: 0; }
+.sim-settings kbd { padding: 0 5px; border: 1px solid #bbb; border-radius: 4px; font: 13px monospace; background: #f5f5f5; }
+.sim-settings .clear { padding: 4px 10px; border: 1px solid var(--sim-red); border-radius: 6px; background: #fff; color: var(--sim-red); cursor: pointer; }
+
+/* The Opposition overlay (O opens, Esc closes); sized to the window, not the slide */
+.sim-opp {
+	position: fixed; inset: 0; z-index: 50;
+	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin;
+	padding: 4vmin; box-sizing: border-box; text-align: center;
+	background: rgba(40, 8, 8, 0.94); color: #fff; font-family: var(--r-main-font, sans-serif);
+}
+.sim-opp[hidden] { display: none; }
+.sim-opp h2 { margin: 0; font-size: 6vmin; color: #fff; }
+.sim-opp .row { display: flex; gap: 2vmin; flex-wrap: wrap; justify-content: center; }
+.sim-opp .row button {
+	min-width: 16vmin; padding: 2vmin 3vmin; border: 0.5vmin solid rgba(255, 255, 255, 0.6); border-radius: 2vmin;
+	background: transparent; color: #fff; font: inherit; font-size: 3.4vmin; font-weight: 700; line-height: 1.2; cursor: pointer;
+}
+.sim-opp .row button.chosen { background: #fff; color: var(--sim-opp); border-color: #fff; }
+.sim-opp .row button:disabled { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; }
+.sim-opp .row button .badge { margin-right: 1vmin; font-size: 0.8em; }
+.sim-opp .hint { margin: 0; font-size: 2.2vmin; opacity: 0.6; }
+.sim-opp .strike { display: flex; align-items: center; gap: 5vmin; text-align: left; }
+.sim-opp .strike img { height: 62vh; flex: none; border-radius: 1.5vmin; box-shadow: 0 0 6vmin rgba(231, 76, 60, 0.6); }
+.sim-opp .strike h1 { margin: 0; font-size: 9vmin; line-height: 1.1; color: #fff; animation: sim-shake 0.5s; }
+.sim-opp .strike h2 { margin-top: 2vmin; font-size: 7vmin; }
+.sim-opp .strike p { margin: 3vmin 0 0; max-width: 50vw; font-size: 4.2vmin; line-height: 1.3; }
+.sim-opp .strike .undo { margin-top: 4vmin; padding: 0.6vmin 2vmin; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 1vmin; background: none; color: rgba(255, 255, 255, 0.6); font-size: 1.8vmin; cursor: pointer; }
+.sim-opp .badge { padding: 0 1.2vmin; border-radius: 1vmin; }
+@keyframes sim-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-2vmin); } 40% { transform: translateX(2vmin); } 60% { transform: translateX(-1vmin); } 80% { transform: translateX(1vmin); } }
+
+/* ---------------------------------------------------------------- 18: the real world (Claremont) */
+.reveal section.real-world > div { flex: 1 1 0; }
+.reveal section.real-world h2 { margin: 0 0 0.4em; font-size: 50px; line-height: 1.15; text-align: left; }
+.reveal section.real-world .date { margin: 0; font-size: 34px; color: var(--c-belize); font-weight: 600; }
+.reveal section.real-world img { flex: 0 0 auto; height: 520px; max-height: 520px; width: auto; max-width: 620px; border: 1px solid var(--sim-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.reveal section.real-world > cite { max-width: 92%; font-size: 15px; }

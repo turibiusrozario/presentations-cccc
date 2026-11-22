@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Extracted from the printed card sheet -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.6 2.6 58.3 83.7" width="583" height="837"><title>Progress card</title><defs id="defs-progress">
+    <polygon id="shape-triangle-lg" points="0,-13.856 16,13.856 -16,13.856" />
+    <polygon id="shape-triangle-sm" points="0,-2.165 2.5,2.165 -2.5,2.165" />
+  </defs>
+
+  
+  <g id="progress-master">
+      
+      <rect id="progress-frame" x="3" y="3" width="57.5" height="82.9" rx="3" ry="3" fill="#ffffff" stroke="#3498DB" stroke-width="0.5" />
+      
+      <g id="progress-index">
+        <text x="9.5" y="12" font-family="Arial, Helvetica, sans-serif" font-size="4.94" font-weight="700" text-anchor="middle" fill="#3498DB">P</text>
+        <use transform="translate(9.5,16.5)" fill="none" stroke="#3498DB" stroke-width="0.4" stroke-linejoin="round" href="#shape-triangle-sm" />
+      </g>
+      <use id="progress-index-flipped" transform="rotate(180 31.75 44.45)" href="#progress-index" />
+      
+      <use id="progress-shape" transform="translate(31.75,32.0)" fill="none" stroke="#3498DB" stroke-width="0.5" stroke-linejoin="round" href="#shape-triangle-lg" />
+      <text id="progress-letter" x="31.75" y="40.41" font-family="Arial, Helvetica, sans-serif" font-size="10.58" font-weight="700" text-anchor="middle" fill="#3498DB">P</text>
+      
+      <text id="progress-name" x="31.75" y="58" font-family="Arial, Helvetica, sans-serif" font-size="4.94" font-weight="700" text-anchor="middle" fill="#2C3E50">PROGRESS</text>
+      
+      <text id="progress-description" x="31.75" y="65.5" font-family="Arial, Helvetica, sans-serif" font-size="2.82" font-weight="400" text-anchor="middle" fill="#2C3E50"><tspan x="31.75" dy="0">Moves a project forward.</tspan></text>
+      
+      <text id="progress-value" x="31.75" y="80" font-family="Arial, Helvetica, sans-serif" font-size="2.47" font-weight="400" text-anchor="middle" fill="#95A5A6">Counts as 1</text>
+    </g>
+    </svg>

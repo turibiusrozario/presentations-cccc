@@ -1,31 +1,212 @@
-<section>
-	<h3>Simulation 1</h3>
-	<ul class="steps">
-		<li><b>Get voting cards to judges</b></li>
-		<li>Rules:
-			<ol class="steps">
-				<li>Do <b>NOT</b> show your card</li>
-				<li>Do <b>NOT</b> use gestures</li>
-				<li>Do <b>NOT</b> talk to more than 1 person</li>
-			</ol>
-		</li>
-		<li class="timer" style="--seconds: 60s">Go!</li>
-	</ul>
+<!-- Collaboration Simulation. The header, stage pill and progress bar of each slide are added by sim.js
+     from data-pill and data-stage (y2024, debrief1, h1, meeting, h2, debrief2; empty = none highlighted).
+     Everything marked data-sim-* is drawn by sim.js; the comments in sim.js say what each one does. -->
+
+<!-- 6: title + hook -->
+<section class="sim sim-title" data-pill="Simulation" data-stage="">
+	<h2>Collaboration Simulation</h2>
+	<div class="fan">
+		<img src="cards/progress.svg" alt="Progress card">
+		<img src="cards/funding.svg" alt="Funding card">
+		<img src="cards/mass-support.svg" alt="Mass Support card">
+	</div>
+	<p>Like <i>Catan</i>: you hold resource cards, every project needs the right mix, and nobody holds everything.</p>
+	<p class="hook">Difference: every campus wins or loses <b>together</b>.</p>
+	<aside class="notes">
+		Facilitator shortcuts (only on these slides): the gear, bottom left, sets 3 or 4 tables and lists every shortcut.
+		Space/R on timer slides, O for the Opposition on slides 12–14, T on the 2024 slide.
+	</aside>
 </section>
 
-<section></section>
-
-<section>
-	<h3>Simulation 2</h3>
-	<ul class="steps">
-		<li><b>Get voting cards to judges</b></li>
-		<li>Rules:
-			<ol class="steps">
-				<li>Everyone <b>EXCEPT</b> judges allowed to speak</li>
-			</ol>
-		</li>
-		<li class="timer" style="--seconds: 60s">Go!</li>
-	</ul>
+<!-- 7: the rules (every year) -->
+<section class="sim sim-split" data-pill="Rules" data-stage="">
+	<ol class="rules">
+		<li>Place cards <b>within your table</b>.</li>
+		<li>🔒 <b>Placed cards are locked.</b> They cannot move to another project.</li>
+		<li>Every column reaches ✓ → call a facilitator → Done token.</li>
+	</ol>
+	<figure class="column-demo">
+		<svg viewBox="0 0 400 520" role="img" aria-label="A mat column with positions 1, 2 and 3. Two locked cards overlap; the lowest sits at 2.">
+			<rect class="mat" x="10" y="8" width="300" height="502" rx="14"></rect>
+			<text class="mat-title" x="160" y="44">Progress column</text>
+			<!-- the positions; each card's top edge lines up with one -->
+			<g class="slot-num">
+				<text x="44" y="96">1</text>
+				<text x="44" y="196">2</text>
+				<text x="44" y="296">3</text>
+			</g>
+			<rect class="slot" x="104" y="274" width="142" height="207" rx="10"></rect>
+			<text class="slot-label" x="175" y="445">✓ at 3</text>
+			<g class="placed">
+				<image href="cards/progress.svg" x="100" y="70" width="150" height="215"></image>
+				<text class="lock" x="226" y="104">🔒</text>
+			</g>
+			<g class="placed">
+				<image href="cards/progress.svg" x="100" y="170" width="150" height="215"></image>
+				<text class="lock" x="226" y="204">🔒</text>
+			</g>
+			<circle class="count-ring" cx="44" cy="184" r="26"></circle>
+			<text class="pointer-label" x="358" y="172">count</text>
+			<text class="pointer-label strong" x="358" y="210">= 2</text>
+		</svg>
+		<figcaption>The number next to your lowest card = your count.</figcaption>
+	</figure>
+	<aside class="notes">
+		Point at the diagram: cards overlap, each top edge on the next number. The lowest card's number is the count; at 3 the column is done.
+	</aside>
 </section>
 
-<section></section>
+<!-- 8: the four projects -->
+<section class="sim" data-pill="Rules" data-stage="">
+	<h3 class="sim-h">Every campus has the same 4 projects</h3>
+	<div class="mats">
+		<div class="mini-mat">
+			<b class="letter">A</b><span class="name">Carbon free by 2030</span>
+			<span class="badges"><span class="badge p">P3</span><span class="badge f">F3</span><span class="badge m">M3</span></span>
+			<small>9 cards</small>
+		</div>
+		<div class="mini-mat">
+			<b class="letter">B</b><span class="name">No single-use plastics</span>
+			<span class="badges"><span class="badge p">P1</span><span class="badge m">M2</span></span>
+			<small>3 cards</small>
+		</div>
+		<div class="mini-mat">
+			<b class="letter">C</b><span class="name">Bio waste −50%</span>
+			<span class="badges"><span class="badge f">F2</span><span class="badge m">M1</span></span>
+			<small>3 cards</small>
+		</div>
+		<div class="mini-mat">
+			<b class="letter">D</b><span class="name">Move-out donation drive</span>
+			<span class="badges"><span class="badge p">P2</span><span class="badge f">F1</span></span>
+			<small>3 cards</small>
+		</div>
+	</div>
+	<p class="sim-foot">Each finished project = 1 point.</p>
+</section>
+
+<!-- 9: year 2024 (untimed) -->
+<section class="sim" data-pill="2024" data-stage="y2024">
+	<p class="sim-big"><b>BEGIN</b></p>
+	<p class="sim-line">Say <b>DONE</b> when you can't finish anything else.</p>
+	<div class="status-strip" data-sim-status></div>
+	<div class="elapsed" data-sim-elapsed hidden>0:00</div>
+	<aside class="notes">
+		Click a table's tile when it says DONE. T shows or hides the elapsed time (counted from when this slide first appeared); R restarts it. Stop play at about 1:30.
+	</aside>
+</section>
+
+<!-- 10: 2024 results + discussion -->
+<section class="sim sim-split" data-pill="2024 Debrief" data-stage="debrief1">
+	<div class="sim-inputs" data-sim-inputs="p2024 c2024" data-labels="Projects done|Cards left"></div>
+	<div class="discuss">
+		<h4>Discuss:</h4>
+		<ul>
+			<li>If only one person at a time could carry information between campuses, what would they need to know, and what should they ask?</li>
+			<li>How do you decide which projects to aim for?</li>
+		</ul>
+	</div>
+	<p class="sim-foot">Cards are shuffled and dealt back to your table. Projects start from zero.</p>
+	<aside class="notes">
+		Type each table's finished projects as letters (e.g. "B, C, D"; case, commas and spaces don't matter) and its cards left as a number.
+		Enter moves to the next box. They feed the chart on Results and the takeaways.
+	</aside>
+</section>
+
+<!-- 11: year 2025, what's new -->
+<section class="sim sim-split sim-news" data-pill="2025 rules" data-stage="h1">
+	<h3 class="sim-h">🚶 <b>Roamers!</b></h3>
+	<ol class="news">
+		<li>🚶 One roamer per table away at a time. To swap, come back to your table.</li>
+		<li>Roamers can place THEIR OWN cards at <b>any</b> table. Only roamers talk to other tables.</li>
+		<li>👼 Staff hold External cards. Ask for one and name the project. New cards in that column count <b>double</b>.</li>
+		<li>😈 <b>The Opposition can strike at any time.</b></li>
+	</ol>
+	<figure class="room" data-sim-room></figure>
+	<p class="sim-strip">All "every year" rules still apply. One year, with a short meeting halfway.</p>
+</section>
+
+<!-- 12: 2025, first half -->
+<section class="sim" data-pill="2025 · 1st half" data-stage="h1" data-opposition>
+	<div class="sim-timer" data-sim-timer="180"></div>
+	<ul class="reminders">
+		<li>🔒 Placed = locked</li>
+		<li>🚶 One roamer each</li>
+		<li>👼 Ask staff</li>
+		<li>😈 Strikes anytime</li>
+	</ul>
+	<aside class="notes">
+		Space starts or pauses the timer, R resets it. O opens the Opposition (pick a table, then a card); Esc closes it.
+	</aside>
+</section>
+
+<!-- 13: representatives meeting -->
+<section class="sim sim-meeting" data-pill="Meeting" data-stage="meeting" data-opposition>
+	<div class="sim-timer small" data-sim-timer="120"></div>
+	<ul class="prompts">
+		<li>Which table has cards it can't use, and which table needs them?</li>
+		<li>Which projects are one or two cards away from done?</li>
+		<li>Which projects should get an External card?</li>
+		<li>Is Objective A worth it, or would those 9 cards finish three smaller projects?</li>
+		<li>Given who holds which cards, who should be each table's next roamer?</li>
+	</ul>
+	<aside class="notes">
+		Space starts or pauses the timer, R resets it. O opens the Opposition.
+	</aside>
+</section>
+
+<!-- 14: 2025, second half -->
+<section class="sim" data-pill="2025 · 2nd half" data-stage="h2" data-opposition>
+	<div class="sim-timer" data-sim-timer="180"></div>
+	<p class="sim-big"><b>Continue: Final round</b></p>
+	<p class="sim-line muted">Rules unchanged. Finished projects are safe from the Opposition.</p>
+</section>
+
+<!-- 15: results -->
+<section class="sim sim-split" data-pill="Results" data-stage="debrief2">
+	<div class="sim-inputs" data-sim-inputs="pFinal" data-labels="Projects done"></div>
+	<figure class="chart" data-sim-chart></figure>
+	<p class="sim-strip">Same cards. Same time per table. The difference is collaboration.</p>
+	<aside class="notes">
+		Type the letters of each table's finished projects (e.g. "A, B"). The chart adds up all tables for 2024 (entered on the 2024 debrief) and for the end of 2025.
+	</aside>
+</section>
+
+<!-- 16: debrief; each click highlights the next question -->
+<section class="sim" data-pill="Debrief" data-stage="debrief2">
+	<ol class="questions">
+		<li class="fragment q">How did each year feel?</li>
+		<li class="fragment q">What changed after the mid-year meeting?</li>
+		<li class="fragment q">Who tried Objective A? What stopped you, and what would it have taken? What happens when success is counted in projects instead of impact?</li>
+		<li class="fragment q">Was this realistic, given the time limit and the simplifications?</li>
+		<li class="fragment q">What will you do differently on your own campus?</li>
+	</ol>
+</section>
+
+<!-- 17: takeaways -->
+<section class="sim" data-pill="Debrief" data-stage="debrief2">
+	<ul class="takeaways">
+		<li>In 2024, about <b><span data-sim-value="unused">12</span> of 18 cards per table</b> went unused. They were the wrong type, not a lack of effort.</li>
+		<li>Extra time doesn't explain 2025: a table working alone tops out at <b>2 projects</b> (<span data-sim-value="solo">6</span> of <span data-sim-value="full">12</span> for the room).</li>
+		<li>Collaboration has costs (walking, explaining, waiting). Knowing who holds what is what made it pay off.</li>
+		<li>External support multiplied the work but couldn't replace it.</li>
+	</ul>
+	<aside class="notes">
+		"12 of 18" becomes the room's own average once "Cards left" is filled in on slide 10.
+		Optional, from the any-time Opposition: finished work was safe; half-done work was exposed.
+	</aside>
+</section>
+
+<!-- 18: the real world -->
+<section class="split real-world">
+	<div>
+		<h2>Claremont Colleges opted into 100 percent renewable electricity</h2>
+		<p class="date">May 16th, 2026</p>
+	</div>
+	<img src="tsl-claremont-renewable.jpg" alt="The Student Life article: Last month, the Claremont Colleges opted into 100 percent renewable electricity. Here's how student pressure made it happen.">
+	<cite>The Student Life, May 16, 2026: tsl.news/last-month-the-claremont-colleges-opted-into-100-percent-renewable-electricity-heres-how-student-pressure-made-it-happen</cite>
+	<aside class="notes">
+		On April 16, 2026 the finance leaders of all five Claremont Colleges, Claremont Graduate University and The Claremont Colleges Services voted unanimously
+		to buy their electricity from Clean Power Alliance's 100% Green Power plan instead of Southern California Edison (the article is dated May 16).
+		One of the campaign's posters: "In order for one college to switch, every college must switch."
+	</aside>
+</section>

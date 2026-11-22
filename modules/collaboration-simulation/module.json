@@ -1,5 +1,14 @@
 {
 	"title": "Collaboration Simulation",
-	"description": "Two timed rounds of passing voting cards to judges, with and without speaking.",
-	"slides": "slides.html"
+	"description": "A card game in two years: 2024 each campus alone, 2025 with roamers, staff help, a mid-year meeting and the Opposition. Timers, results chart, debrief, and the Claremont Colleges' switch to renewable electricity.",
+	"slides": "slides.html",
+	"styles": [
+		"sim.css"
+	],
+	"scripts": [
+		"sim.js"
+	],
+	"plugins": [
+		"CollabSim"
+	]
 }
