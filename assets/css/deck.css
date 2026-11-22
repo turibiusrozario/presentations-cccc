@@ -1,0 +1,71 @@
+/* deck.css: the palette and the styles that belong to the CCC slides (extracted from 2026-10-27_CCCC.html).
+ * Slide templates are in templates.css; each module's own styles are in its folder. */
+/* "html:root" instead of ":root" only so that this wins over the theme's own values */
+html:root {
+	/* The palette. Change a colour here and the whole deck follows. */
+	--c-midnight: #2C3E50;     /* text, Turibius */
+	--c-wisteria: #8E44AD;     /* people ("Someone") */
+	--c-belize: #2980B9;       /* projects, links, controls */
+	--c-greensea: #16A085;     /* the technical project */
+	--c-pomegranate: #C0392B;  /* connections, "You!" */
+	--c-clouds: #ECF0F1;       /* background */
+
+	--r-background-color: var(--c-clouds);
+	--r-main-color: var(--c-midnight);
+	--r-heading-color: var(--c-midnight);
+	--r-link-color: var(--c-belize);
+	--r-selection-background-color: var(--c-belize);
+	--r-heading-text-transform: none;   /* the white theme shouts in capitals */
+}
+
+/* The closed captions run along the bottom of the screen: keep the slides clear of them.
+   Make it 0 to use the whole slide. */
+.reveal .slides > section { box-sizing: border-box; padding-bottom: 90px; }
+
+/* Long text: a comfortable line length */
+.reveal .slides section .prose { max-width: 1040px; line-height: 1.4; text-wrap: balance; }
+
+/* Introduction: the four columns */
+.reveal section.columns.text-columns { align-items: flex-start; column-gap: 30px; }
+.reveal .text-columns h3 { font-size: 1em; margin-bottom: 0.5em; }
+.reveal .text-columns h3::first-letter { color: var(--c-belize); }
+.reveal .text-columns ul { font-size: 0.6em; line-height: 1.35; }
+.reveal .text-columns li { margin-bottom: 0.3em; }
+.reveal .you { color: var(--c-pomegranate); font-weight: 600; }
+
+/* Get Involved: a word that is swapped for another one. The new word takes the old one's place,
+   so the sentence never has a gap; the old one fades out while the new one fades in. */
+.reveal .swap { position: relative; display: inline-block; }
+.reveal .swap > .new { position: absolute; left: 0; top: 0; }
+.reveal .swap > .new.visible { position: static; }
+.reveal .swap > .old.visible { position: absolute; left: 0; top: 0; }
+.reveal h2.big { font-size: 2.2em; letter-spacing: 0.02em; }
+
+/* Ties: two points, each followed by an arrow and a name */
+.reveal ul.ties li { margin-bottom: 0.7em; }
+.reveal .tie { margin-left: 0.7em; color: var(--c-belize); font-weight: 600; }
+
+/* Simulations: "Go!" sits in a ring that fills up in the time given by --seconds
+   (set on the <li class="timer">; the ring starts when "Go!" appears). Size and thickness: the first two lines. */
+@property --fill { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.reveal li.timer {
+	--size: 140px; --ring: 12px;
+	list-style: none; position: relative;
+	display: flex; align-items: center; justify-content: center;
+	width: var(--size); height: var(--size); margin: 0.2em auto 0;
+	color: var(--c-pomegranate); font-weight: 700;
+}
+.reveal li.timer::before {
+	content: ""; position: absolute; inset: 0; border-radius: 50%;
+	background: conic-gradient(var(--c-belize) var(--fill), rgba(44, 62, 80, 0.15) 0);
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px));
+	mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px));
+}
+.reveal li.timer.visible::before { animation: timer-fill var(--seconds) linear forwards; }
+@keyframes timer-fill { to { --fill: 100%; } }
+
+/* Custom slides (landing page, "Create my own slide") */
+.reveal section.custom ul, .reveal section.custom ol { display: block; margin: 0.2em 0 0 1em; }
+.reveal section.custom.split > img { max-height: 440px; }
+.reveal section.custom.split > div { font-size: 1em; }
+.reveal section.custom p { max-width: 1040px; }

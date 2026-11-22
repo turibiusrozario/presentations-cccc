@@ -1,0 +1,116 @@
+/* social.css: how the social capital slide looks and moves (no script needed).
+ * Every part of the drawing is a reveal.js "fragment" (it appears on the click given by data-fragment-index in index.html).
+ * The words after "class=" in index.html pick the way it arrives:
+ *   pop       a circle pops up          draw      a line is drawn from its first end to its second
+ *   rise      text fades in and rises   fade      fades in
+ *   drop      comes down from above     slide-in  comes in from the right
+ * style="--d: 0.5s" on a part = how long it waits after the click before it moves.
+ * Colours come from the palette at the top of index.html. */
+
+/* The drawing covers the whole slide (1280 x 720) */
+#social > svg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1280px;
+	height: 720px;
+	max-width: none;
+	overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- words */
+#social text {
+	fill: var(--c-midnight);
+	font-family: var(--r-main-font);
+	text-anchor: middle;
+	user-select: none;
+}
+#social .title   { font-size: 60px; font-weight: 700; }
+#social .sub     { font-size: 21px; fill: #5D6D7E; }
+#social .title + .sub { font-size: 28px; }
+#social .name    { font-size: 22px; fill: #5D6D7E; }
+#social .label   { font-size: 30px; font-weight: 700; }
+#social .head    { font-size: 36px; font-weight: 700; }
+#social .closing { font-size: 30px; font-weight: 700; }
+/* text-anchor="start" / "end" written on a <text> in index.html is honoured; the default is the middle */
+#social text[text-anchor="start"] { text-anchor: start; }
+#social text[text-anchor="end"]   { text-anchor: end; }
+#social .infra   { fill: var(--c-greensea); }
+/* Horizontal ties (inside and between campuses) are red, vertical ties (up to the authorities) are blue */
+#social .horiz   { fill: var(--c-pomegranate); }
+#social .vert    { fill: var(--c-belize); }
+
+/* ---------------------------------------------------------------- circles and ties */
+#social circle.campus    { fill: var(--c-greensea); }
+#social circle.authority { fill: var(--c-wisteria); }
+
+#social .tie, #social .h-tie {
+	stroke: var(--c-pomegranate);
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+#social .v-tie {
+	stroke: var(--c-belize);
+	stroke-width: 6;
+	stroke-linecap: round;
+	stroke-dasharray: 1 14;                           /* dots */
+	animation: social-flow 1.2s linear infinite;      /* ...that flow down towards the campuses */
+}
+@keyframes social-flow { to { stroke-dashoffset: -15; } }
+#social .divider {
+	stroke: #95A5A6;
+	stroke-width: 2;
+	stroke-dasharray: 8 8;
+}
+
+/* Cards on the right */
+#social .card { fill: #fff; }
+#social .bar.horiz { fill: var(--c-pomegranate); }
+#social .bar.vert  { fill: var(--c-belize); }
+
+/* ---------------------------------------------------------------- how things arrive */
+/* A fragment is hidden until its click; here only the way it appears is set. */
+#social .fade  { transition: opacity 0.6s ease var(--d, 0s); }
+#social .rise  { transform: translateY(16px); transition: opacity 0.6s ease var(--d, 0s), transform 0.6s ease var(--d, 0s); }
+#social .rise.visible { transform: none; }
+
+#social .pop {
+	transform: scale(0.1);
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: opacity 0.3s ease var(--d, 0s), transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s);
+}
+#social .pop.visible { transform: none; }
+
+/* Lines: the dash is as long as the line (pathLength="1" in index.html), pushed out of sight, then pulled in */
+#social .draw {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	transition: stroke-dashoffset 0.5s ease var(--d, 0s), opacity 0.1s linear var(--d, 0s);
+}
+#social .draw.visible { stroke-dashoffset: 0; }
+
+#social .drop     { transform: translateY(-140px); transition: opacity 0.7s ease, transform 0.9s ease-out; }
+#social .slide-in { transform: translateX(360px);  transition: opacity 0.7s ease, transform 0.9s ease-out; }
+#social .drop.visible, #social .slide-in.visible { transform: none; }
+
+/* Click 4: the drawing moves left, to make room for the panel. (The empty "shift" part before it in index.html is the trigger.) */
+#social .diagram { transform: translateX(200px); transition: transform 1s ease-in-out; }
+#social .shift.visible ~ .diagram { transform: none; }
+
+/* ---------------------------------------------------------------- the glow on clicks 5 and 6 */
+/* Click 5 until click 6: horizontal ties pulse.  Click 6 until click 7: vertical ties pulse. */
+#social:has(.mark-h.visible):not(:has(.mark-v.visible)) .h-tie { animation: social-glow-h 1.4s ease-in-out infinite; }
+#social:has(.mark-v.visible):not(:has(.mark-end.visible)) .v-tie { animation: social-glow-v 1.4s ease-in-out infinite, social-flow 1.2s linear infinite; }
+@keyframes social-glow-h {
+	0%, 100% { stroke-width: 4; filter: none; }
+	50%      { stroke-width: 9; filter: drop-shadow(0 0 8px var(--c-pomegranate)); }
+}
+@keyframes social-glow-v {
+	0%, 100% { stroke-width: 6; filter: none; }
+	50%      { stroke-width: 11; filter: drop-shadow(0 0 8px var(--c-belize)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#social .v-tie, #social .h-tie { animation: none !important; }
+}

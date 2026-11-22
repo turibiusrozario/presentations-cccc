@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CCC Presentations</title>
+	<meta name="description" content="Pick, order and present slide modules for the Cross Campus Climate Collaboration.">
+	<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="top">
+	<h1>Cross Campus Climate Collaboration</h1>
+	<p>Presentation modules. Switch on the ones you need, drag them into order, then present.</p>
+</header>
+
+<main>
+	<ol id="modules" aria-label="Modules"></ol>
+	<p id="status" role="status">Loading modules&hellip;</p>
+	<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+
+<footer class="bar">
+	<button type="button" id="create" class="secondary">Create my own slide</button>
+	<button type="button" id="present" class="primary" disabled>Present</button>
+</footer>
+
+<dialog id="editor" aria-labelledby="editor-title">
+	<form method="dialog" id="editor-form">
+		<h2 id="editor-title">Create my own slide</h2>
+
+		<label class="field">Name <span class="optional">(optional)</span>
+			<input type="text" id="editor-name" maxlength="60" autocomplete="off">
+		</label>
+
+		<label class="field">Slides
+			<textarea id="editor-text" rows="11" spellcheck="true"
+				placeholder="# A title&#10;- a bullet&#10;- another bullet&#10;&#10;# Next slide&#10;1. first&#10;2. second"></textarea>
+		</label>
+
+		<div class="images">
+			<button type="button" id="editor-image" class="secondary small">Add image&hellip;</button>
+			<input type="file" id="editor-file" accept="image/*" hidden>
+			<ul id="editor-images"></ul>
+		</div>
+
+		<details class="syntax">
+			<summary>How slides are made</summary>
+			<ul>
+				<li><code># Title</code> starts a slide. Each new <code>#</code> starts the next slide; the first <code>#</code> is optional.</li>
+				<li>A <code>#</code> line alone is a title slide.</li>
+				<li><code>- item</code> for bullets, <code>1. item</code> for a numbered list.</li>
+				<li>An image next to a list goes on the left, with the text on the right. With only a title, the image is centered.</li>
+				<li>One image per slide. &ldquo;Add image&rdquo; puts it where the cursor is.</li>
+			</ul>
+		</details>
+
+		<p id="editor-count" class="count" aria-live="polite"></p>
+
+		<div class="buttons">
+			<button type="button" id="editor-cancel" class="secondary">Cancel</button>
+			<button type="submit" id="editor-save" class="primary" value="save">Add to module</button>
+		</div>
+	</form>
+</dialog>
+
+<script src="assets/js/markdown.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

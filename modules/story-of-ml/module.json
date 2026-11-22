@@ -1,0 +1,14 @@
+{
+	"title": "Story of ML",
+	"description": "Megan and the network around her: circles that drop in, connect and grow.",
+	"slides": "slides.html",
+	"styles": [
+		"network.css"
+	],
+	"scripts": [
+		"network.js"
+	],
+	"plugins": [
+		"NetworkAnimation"
+	]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Presenting | CCC Presentations</title>
+	<link rel="stylesheet" href="vendor/reveal/reset.css">
+	<link rel="stylesheet" href="vendor/reveal/reveal.css">
+	<link rel="stylesheet" href="vendor/reveal/theme/white.css">
+	<link rel="stylesheet" href="assets/css/templates.css">
+	<link rel="stylesheet" href="assets/css/deck.css">
+	<style>
+		.reveal { visibility: hidden; }
+		.reveal.ready { visibility: visible; }
+		/* The way back to the module list: quiet, top left */
+		a.back {
+			position: fixed; top: 8px; left: 10px; z-index: 30;
+			padding: 4px 10px; border-radius: 999px;
+			font: 600 14px/1.4 var(--r-main-font, sans-serif);
+			color: var(--c-midnight); background: rgba(255, 255, 255, 0.7);
+			text-decoration: none; opacity: 0.25; transition: opacity 0.2s;
+		}
+		a.back:hover, a.back:focus-visible { opacity: 1; }
+		.error {
+			position: fixed; top: 0; left: 0; right: 0; z-index: 9999; padding: 12px 16px;
+			background: #b00020; color: #fff; font: 16px/1.4 sans-serif;
+		}
+		.error a { color: #fff; }
+	</style>
+</head>
+<body>
+<a class="back" href="./">&larr; Modules</a>
+<div class="reveal"><div class="slides"></div></div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script src="vendor/reveal/plugin/zoom.js"></script>
+<script src="vendor/reveal/plugin/search.js"></script>
+<script src="assets/js/markdown.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/present.js"></script>
+</body>
+</html>

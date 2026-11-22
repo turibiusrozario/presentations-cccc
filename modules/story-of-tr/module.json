@@ -1,0 +1,14 @@
+{
+	"title": "Story of TR",
+	"description": "Turibius and the projects and people that found him.",
+	"slides": "slides.html",
+	"styles": [
+		"intro.css"
+	],
+	"scripts": [
+		"intro.js"
+	],
+	"plugins": [
+		"IntroAnimation"
+	]
+}

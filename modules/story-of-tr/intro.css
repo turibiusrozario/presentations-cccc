@@ -1,0 +1,46 @@
+/* intro.css: how the circles of slide 1 look (their movement is in intro.js).
+ * Colours come from the palette at the top of index.html. */
+
+/* The drawing covers the whole slide (1280 x 720) */
+#intro > svg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1280px;
+	height: 720px;
+	max-width: none;
+	overflow: hidden;   /* circles waiting outside the slide are not seen */
+}
+
+/* The five invisible "clicks" */
+#intro > .fragment { position: absolute; width: 0; height: 0; }
+
+/* Circles and their words */
+#intro .me circle        { fill: var(--c-midnight); }
+#intro .project circle   { fill: var(--c-belize); }
+#intro .someone circle   { fill: var(--c-wisteria); }
+#intro .technical circle { fill: var(--c-greensea); }
+#intro text {
+	fill: #fff;
+	font: 700 21px var(--r-main-font);
+	text-anchor: middle;
+	user-select: none;
+}
+#intro .me text { font-size: 28px; }
+
+/* The connections, drawn under the circles */
+#intro .link line {
+	stroke: var(--c-pomegranate);
+	stroke-width: 6;
+	stroke-linecap: round;
+}
+
+/* The circles drift gently, so they look like they are floating */
+#intro .bob { animation: intro-bob 4.5s ease-in-out infinite alternate; }
+@keyframes intro-bob {
+	from { transform: translateY(-5px); }
+	to   { transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+	#intro .bob { animation: none; }
+}
