@@ -25,7 +25,8 @@
 	text-anchor: middle;
 	user-select: none;
 }
-#social .title   { font-size: 60px; font-weight: 700; }
+/* The title is pinned top-left like every slide title (size and corner: --title-* in templates.css) */
+#social .title   { font-size: var(--title-size); font-weight: 600; }
 #social .sub     { font-size: 21px; fill: #5D6D7E; }
 #social .title + .sub { font-size: 28px; }
 #social .name    { font-size: 22px; fill: #5D6D7E; }
@@ -94,7 +95,9 @@
 #social .slide-in { transform: translateX(360px);  transition: opacity 0.7s ease, transform 0.9s ease-out; }
 #social .drop.visible, #social .slide-in.visible { transform: none; }
 
-/* Click 4: the drawing moves left, to make room for the panel. (The empty "shift" part before it in index.html is the trigger.) */
+/* The drawing sits 200px right of where it is drawn, which centres it on the slide.
+   With the right-hand panel on, click 4 moves it back left to make room. (The empty "shift" part before it in slides.html is the trigger.)
+   The panel is commented out in slides.html, so for now the drawing stays centred. */
 #social .diagram { transform: translateX(200px); transition: transform 1s ease-in-out; }
 #social .shift.visible ~ .diagram { transform: none; }
 

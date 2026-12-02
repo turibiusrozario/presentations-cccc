@@ -24,20 +24,21 @@ html:root {
 .reveal section.sim ul, .reveal section.sim ol { margin: 0; padding-left: 1.1em; }
 .reveal section.sim li + li { margin-top: 0.35em; }
 
-/* Header: "Collaboration Simulation" left, the stage pill right */
+/* Header, top right: a small "Collaboration Simulation" tag and the stage pill.
+   The top-left corner is the slide's own title (.slide-title in templates.css), like every other module. */
 .reveal section.sim > .sim-header {
 	position: absolute; top: 18px; left: 40px; right: 40px;
-	display: flex; justify-content: space-between; align-items: center;
-	font-size: 26px; font-weight: 600; color: var(--c-midnight);
+	display: flex; justify-content: flex-end; align-items: center; gap: 14px;
+	font-size: 22px; font-weight: 600; color: rgba(44, 62, 80, 0.7);
 }
 .reveal section.sim > .sim-header .pill {
 	padding: 4px 18px; border-radius: 999px;
 	background: var(--c-midnight); color: #fff; font-size: 24px;
 }
-/* Progress bar: 2024 ▸ Debrief ▸ 2025 · 1st half ▸ Meeting ▸ 2025 · 2nd half ▸ Debrief */
+/* Progress bar, under the title's corner: 2024 ▸ Debrief ▸ 2025 · 1st half ▸ Meeting ▸ 2025 · 2nd half ▸ Debrief */
 .reveal section.sim > .sim-progress {
-	position: absolute; top: 66px; left: 40px; right: 40px;
-	display: flex; align-items: center; justify-content: center; gap: 6px;
+	position: absolute; top: 74px; left: 28px; right: 40px;   /* 28 + the 12px padding of the first stage = the title's 40 */
+	display: flex; align-items: center; justify-content: flex-start; gap: 6px;
 	margin: 0; padding: 0; list-style: none; font-size: 20px; font-weight: 600;
 }
 .reveal .sim-progress li { margin: 0 !important; padding: 3px 12px; border-radius: 6px; color: rgba(44, 62, 80, 0.45); }
@@ -48,8 +49,6 @@ html:root {
 .reveal .sim-progress li.y2025 { box-shadow: inset 0 -3px 0 rgba(41, 128, 185, 0.35); }
 .reveal .sim-progress li.y2025.now { box-shadow: none; }
 
-.reveal section.sim .sim-h { margin: 0; font-size: 50px; text-align: center; }
-.reveal section.sim-split > .sim-h { flex: 0 0 100%; }
 .reveal section.sim .sim-big { font-size: 56px; }
 .reveal section.sim .sim-line { font-size: 38px; }
 .reveal section.sim > .sim-foot,
@@ -150,8 +149,7 @@ html:root {
 .reveal .discuss ul { font-size: 38px; }
 
 /* ---------------------------------------------------------------- 11: what's new */
-.reveal .slides section.sim-news { padding-top: 102px; row-gap: 8px; }
-.reveal section.sim-news .sim-h { font-size: 46px; }
+.reveal .slides section.sim-news { padding-top: 108px; row-gap: 8px; }
 .reveal section.sim ol.news { flex: 1 1 0; font-size: 37.5px; line-height: 1.2; }
 .reveal section.sim ol.news li + li { margin-top: 0.25em; }
 .reveal figure.room { flex: 0 0 340px; margin: 0; }
@@ -275,7 +273,7 @@ body.sim-on .sim-gear { display: block; }
 
 /* ---------------------------------------------------------------- 18: the real world (Claremont) */
 .reveal section.real-world > div { flex: 1 1 0; }
-.reveal section.real-world h2 { margin: 0 0 0.4em; font-size: 50px; line-height: 1.15; text-align: left; }
+.reveal .slides section.real-world { padding: 140px 56px 90px; }   /* the title runs to two lines */
 .reveal section.real-world .date { margin: 0; font-size: 34px; color: var(--c-belize); font-weight: 600; }
-.reveal section.real-world img { flex: 0 0 auto; height: 520px; max-height: 520px; width: auto; max-width: 620px; border: 1px solid var(--sim-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.reveal section.real-world img { flex: 0 0 auto; height: 470px; max-height: 470px; width: auto; max-width: 620px; border: 1px solid var(--sim-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
 .reveal section.real-world > cite { max-width: 92%; font-size: 15px; }

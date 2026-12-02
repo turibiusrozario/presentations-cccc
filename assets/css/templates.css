@@ -2,7 +2,7 @@
 /* templates.css: the slide templates and building blocks.
  *
  * Templates are classes on <section>: title, divider, figure, split, columns, quote, statement, values, references.
- * Building blocks work anywhere: steps, cite, invert, small, muted, left.
+ * Building blocks work anywhere: slide-title, steps, cite, invert, small, muted, left.
  * GUIDE.md lists them; the Template_Gallery deck shows each one next to its code.
  *
  * Colours come from the theme's --r-* variables, so everything follows data-theme.
@@ -20,6 +20,29 @@
 /* Nothing is wider than the slide (lets math.js measure, and shrink, long equations) */
 .reveal .slides section > :not(img) { max-width: 100%; }
 
+/* ---------------------------------------------------------------- slide title */
+/* class="slide-title" on an <h2>: the title of a slide, pinned top-left, the same size and place in every module.
+ * (A slide that is only a title, a cover, uses <section class="title"> and stays centred instead.)
+ * Change the three variables and every title follows, including the SVG ones that use them (see social.css). */
+html:root {
+	--title-size: 44px;
+	--title-left: 40px;
+	--title-top: 24px;
+}
+.reveal .slides section .slide-title {
+	position: absolute;
+	top: var(--title-top);
+	left: var(--title-left);
+	right: var(--title-left);
+	margin: 0;
+	font-size: var(--title-size);
+	font-weight: 600;
+	line-height: 1.1;
+	text-align: left;
+}
+/* ...and the rest of the slide keeps clear of it (one line of title; a slide with a longer one sets its own padding-top) */
+.reveal .slides section:has(> .slide-title) { padding-top: 104px; }
+
 /* ---------------------------------------------------------------- building blocks */
 /* <cite>: a source, pinned to the bottom-left corner. Several sources: separate with <br> */
 .reveal .slides section > cite {
@@ -33,6 +56,9 @@
 	text-align: left;
 	opacity: 0.7;
 }
+
+/* reset.css gives <i> the font of its parent, which makes it upright; the theme only restores <em> */
+.reveal i { font-style: italic; }
 
 /* class="invert": for figures drawn black-on-white. hue-rotate keeps colours close to the original */
 .reveal .invert { filter: invert(1) hue-rotate(180deg); }

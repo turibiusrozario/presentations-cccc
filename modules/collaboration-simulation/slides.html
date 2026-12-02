@@ -3,7 +3,7 @@
      Everything marked data-sim-* is drawn by sim.js; the comments in sim.js say what each one does. -->
 
 <!-- 6: title + hook -->
-<section class="sim sim-title" data-pill="Simulation" data-stage="">
+<section class="sim sim-title" data-title="Title" data-pill="Simulation" data-stage="">
 	<h2>Collaboration Simulation</h2>
 	<div class="fan">
 		<img src="cards/progress.svg" alt="Progress card">
@@ -19,7 +19,7 @@
 </section>
 
 <!-- 7: the rules (every year) -->
-<section class="sim sim-split" data-pill="Rules" data-stage="">
+<section class="sim sim-split" data-title="Rules" data-pill="Rules" data-stage="">
 	<ol class="rules">
 		<li>Place cards <b>within your table</b>.</li>
 		<li>🔒 <b>Placed cards are locked.</b> They cannot move to another project.</li>
@@ -57,8 +57,8 @@
 </section>
 
 <!-- 8: the four projects -->
-<section class="sim" data-pill="Rules" data-stage="">
-	<h3 class="sim-h">Every campus has the same 4 projects</h3>
+<section class="sim" data-title="The four projects" data-pill="Rules" data-stage="">
+	<h2 class="slide-title">Every campus has the same 4 projects</h2>
 	<div class="mats">
 		<div class="mini-mat">
 			<b class="letter">A</b><span class="name">Carbon free by 2030</span>
@@ -85,7 +85,7 @@
 </section>
 
 <!-- 9: year 2024 (untimed) -->
-<section class="sim" data-pill="2024" data-stage="y2024">
+<section class="sim" data-title="2024: play" data-pill="2024" data-stage="y2024">
 	<p class="sim-big"><b>BEGIN</b></p>
 	<p class="sim-line">Say <b>DONE</b> when you can't finish anything else.</p>
 	<div class="status-strip" data-sim-status></div>
@@ -96,7 +96,7 @@
 </section>
 
 <!-- 10: 2024 results + discussion -->
-<section class="sim sim-split" data-pill="2024 Debrief" data-stage="debrief1">
+<section class="sim sim-split" data-title="2024: results and discussion" data-pill="2024 Debrief" data-stage="debrief1">
 	<div class="sim-inputs" data-sim-inputs="p2024 c2024" data-labels="Projects done|Cards left"></div>
 	<div class="discuss">
 		<h4>Discuss:</h4>
@@ -113,8 +113,8 @@
 </section>
 
 <!-- 11: year 2025, what's new -->
-<section class="sim sim-split sim-news" data-pill="2025 rules" data-stage="h1">
-	<h3 class="sim-h">🚶 <b>Roamers!</b></h3>
+<section class="sim sim-split sim-news" data-title="2025: what's new" data-pill="2025 rules" data-stage="h1">
+	<h2 class="slide-title">🚶 <b>Roamers!</b></h2>
 	<ol class="news">
 		<li>🚶 One roamer per table away at a time. To swap, come back to your table.</li>
 		<li>Roamers can place THEIR OWN cards at <b>any</b> table. Only roamers talk to other tables.</li>
@@ -126,7 +126,7 @@
 </section>
 
 <!-- 12: 2025, first half -->
-<section class="sim" data-pill="2025 · 1st half" data-stage="h1" data-opposition>
+<section class="sim" data-title="2025: first half" data-pill="2025 · 1st half" data-stage="h1" data-opposition>
 	<div class="sim-timer" data-sim-timer="180"></div>
 	<ul class="reminders">
 		<li>🔒 Placed = locked</li>
@@ -140,7 +140,7 @@
 </section>
 
 <!-- 13: representatives meeting -->
-<section class="sim sim-meeting" data-pill="Meeting" data-stage="meeting" data-opposition>
+<section class="sim sim-meeting" data-title="Representatives meeting" data-pill="Meeting" data-stage="meeting" data-opposition>
 	<div class="sim-timer small" data-sim-timer="120"></div>
 	<ul class="prompts">
 		<li>Which table has cards it can't use, and which table needs them?</li>
@@ -155,14 +155,14 @@
 </section>
 
 <!-- 14: 2025, second half -->
-<section class="sim" data-pill="2025 · 2nd half" data-stage="h2" data-opposition>
+<section class="sim" data-title="2025: second half" data-pill="2025 · 2nd half" data-stage="h2" data-opposition>
 	<div class="sim-timer" data-sim-timer="180"></div>
 	<p class="sim-big"><b>Continue: Final round</b></p>
 	<p class="sim-line muted">Rules unchanged. Finished projects are safe from the Opposition.</p>
 </section>
 
 <!-- 15: results -->
-<section class="sim sim-split" data-pill="Results" data-stage="debrief2">
+<section class="sim sim-split" data-title="Results" data-pill="Results" data-stage="debrief2">
 	<div class="sim-inputs" data-sim-inputs="pFinal" data-labels="Projects done"></div>
 	<figure class="chart" data-sim-chart></figure>
 	<p class="sim-strip">Same cards. Same time per table. The difference is collaboration.</p>
@@ -172,7 +172,7 @@
 </section>
 
 <!-- 16: debrief; each click highlights the next question -->
-<section class="sim" data-pill="Debrief" data-stage="debrief2">
+<section class="sim" data-title="Debrief questions" data-pill="Debrief" data-stage="debrief2">
 	<ol class="questions">
 		<li class="fragment q">How did each year feel?</li>
 		<li class="fragment q">What changed after the mid-year meeting?</li>
@@ -183,7 +183,7 @@
 </section>
 
 <!-- 17: takeaways -->
-<section class="sim" data-pill="Debrief" data-stage="debrief2">
+<section class="sim" data-title="Takeaways" data-pill="Debrief" data-stage="debrief2">
 	<ul class="takeaways">
 		<li>In 2024, about <b><span data-sim-value="unused">12</span> of 18 cards per table</b> went unused. They were the wrong type, not a lack of effort.</li>
 		<li>Extra time doesn't explain 2025: a table working alone tops out at <b>2 projects</b> (<span data-sim-value="solo">6</span> of <span data-sim-value="full">12</span> for the room).</li>
@@ -197,9 +197,9 @@
 </section>
 
 <!-- 18: the real world -->
-<section class="split real-world">
+<section class="split real-world" data-title="Claremont Colleges">
+	<h2 class="slide-title">Claremont Colleges opted into 100 percent renewable electricity</h2>
 	<div>
-		<h2>Claremont Colleges opted into 100 percent renewable electricity</h2>
 		<p class="date">April 16th, 2026</p>
 	</div>
 	<img src="tsl-claremont-renewable.jpg" alt="The Student Life article: Last month, the Claremont Colleges opted into 100 percent renewable electricity. Here's how student pressure made it happen.">

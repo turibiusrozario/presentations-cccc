@@ -2,7 +2,8 @@
  *
  * Built-in modules: modules/index.json lists their folder names; each folder has module.json + slides.html.
  * Custom modules ("Create my own slide"): written in the editor, kept in this browser (store.js).
- * "Present" opens present.html?m=<ids in the order shown>.
+ * Built-in modules with more than one slide have an Edit button: untick the slides to leave out (kept in this browser).
+ * "Present" opens present.html?m=<ids in the order shown>, each id followed by ~<its left-out slides> if any.
  */
 (function () {
 	'use strict';
@@ -12,10 +13,11 @@
 	const editor = $('editor'), nameInput = $('editor-name'), textArea = $('editor-text');
 	const countEl = $('editor-count'), imagesEl = $('editor-images'), fileInput = $('editor-file');
 	const saveBtn = $('editor-save');
+	const picker = $('slides-dialog'), pickerList = $('slides-list'), pickerCount = $('slides-count'), pickerSave = $('slides-save');
 	const MAX_IMAGE = 1400;   // longest side in pixels; keeps what the browser has to remember small
 
 	const stored = CCCStore.load();
-	let modules = [];                          // [{ id, title, description, slides, custom }], in the order shown
+	let modules = [];                          // [{ id, title, description, slides, labels, custom }], in the order shown
 	let active = new Set(CCCStore.loadActive());
 
 	init().catch(err => { console.error(err); status.textContent = 'Could not load the modules: ' + err.message; });
@@ -29,7 +31,8 @@
 			const html = await (await fetch(base + (info.slides || 'slides.html'), { cache: 'no-cache' })).text();
 			const t = document.createElement('template');
 			t.innerHTML = html;
-			return { id, title: info.title, description: info.description || '', slides: [...t.content.children].filter(e => e.tagName === 'SECTION').length };
+			const sections = [...t.content.children].filter(e => e.tagName === 'SECTION');
+			return { id, title: info.title, description: info.description || '', slides: sections.length, labels: sections.map(slideName) };
 		}));
 		const custom = stored.custom.map(customInfo);
 
@@ -43,6 +46,28 @@
 
 		status.textContent = '';
 		render();
+	}
+
+	function firstWords(section) {
+		const copy = section.cloneNode(true);
+		copy.querySelectorAll('aside, cite, svg, style, script').forEach(e => e.remove());
+		return copy.textContent;
+	}
+
+	// What the Edit dialog calls a slide: data-title on the <section>, else its heading, else its first words
+	function slideName(section, i) {
+		const named = section.dataset.title
+			|| section.querySelector('h1, h2, h3, svg .title')?.textContent
+			|| [...section.querySelectorAll('img[alt]')].map(img => img.alt)[0]
+			|| firstWords(section);
+		const text = named.replace(/\s+/g, ' ').trim();
+		return text ? (text.length > 70 ? text.slice(0, 67) + '…' : text) : 'Slide ' + (i + 1);
+	}
+
+	// Slides left out of a module: the saved choice counts only while the module still has as many slides as it had then
+	function leftOut(m) {
+		const s = stored.skip[m.id];
+		return s && s.n === m.slides ? new Set(s.off) : new Set();
 	}
 
 	const customInfo = c => ({
@@ -80,7 +105,9 @@
 		const body = el('div', 'body');
 		body.append(el('h2', '', m.title));
 		if (m.description) body.append(el('p', 'desc', m.description));
-		const meta = el('p', 'meta', m.slides + (m.slides === 1 ? ' slide' : ' slides'));
+		const off = leftOut(m).size;
+		const meta = el('p', 'meta', off ? (m.slides - off) + ' of ' + m.slides + ' slides' : m.slides + (m.slides === 1 ? ' slide' : ' slides'));
+		if (off) meta.classList.add('trimmed');
 		if (m.custom) meta.prepend(el('span', 'tag', 'Custom · '));
 		body.append(meta);
 
@@ -92,6 +119,8 @@
 			tools.append(
 				button('Edit', 'Edit ' + m.title, () => openEditor(m.id)),
 				Object.assign(button('×', 'Delete ' + m.title, () => remove(m.id)), { className: 'danger' }));
+		} else if (m.slides > 1) {
+			tools.append(button('Edit', 'Choose the slides of ' + m.title, () => openPicker(m.id)));
 		}
 
 		li.append(grip, sw, body, tools);
@@ -167,8 +196,65 @@
 	});
 
 	presentBtn.addEventListener('click', () => {
-		const ids = modules.filter(m => active.has(m.id)).map(m => m.id);
-		if (ids.length) location.href = 'present.html?m=' + ids.join(',');
+		const picks = modules.filter(m => active.has(m.id)).map(m => {
+			const off = [...leftOut(m)].sort((a, b) => a - b).map(i => i + 1);
+			return m.id + (off.length ? '~' + off.join('.') : '');
+		});
+		if (picks.length) location.href = 'present.html?m=' + picks.join(',');
+	});
+
+	// ------------------------------------------------------------------ the slide picker (built-in modules)
+	let picking = null;     // the module whose slides are being chosen
+
+	function openPicker(id) {
+		picking = modules.find(m => m.id === id);
+		const off = leftOut(picking);
+		$('slides-title').textContent = 'Slides in ' + picking.title;
+		pickerList.replaceChildren(...picking.labels.map((name, i) => {
+			const box = el('input');
+			box.type = 'checkbox';
+			box.checked = !off.has(i);
+			box.addEventListener('change', updatePicker);
+			const li = el('li');
+			const label = el('label');
+			label.append(box, el('span', 'num', String(i + 1)), el('span', 'name', name));
+			li.append(label);
+			return li;
+		}));
+		updatePicker();
+		picker.showModal();
+		pickerList.querySelector('input')?.focus();
+	}
+
+	function updatePicker() {
+		const boxes = [...pickerList.querySelectorAll('input')];
+		const n = boxes.filter(b => b.checked).length;
+		pickerCount.classList.toggle('warn', n === 0);
+		pickerCount.textContent = n === 0 ? 'Keep at least one slide, or switch the module off on the list.' : n + ' of ' + boxes.length + ' slides';
+		pickerSave.disabled = n === 0;
+	}
+
+	$('slides-all').addEventListener('click', () => {
+		pickerList.querySelectorAll('input').forEach(b => { b.checked = true; });
+		updatePicker();
+	});
+	$('slides-cancel').addEventListener('click', () => picker.close());
+
+	$('slides-form').addEventListener('submit', e => {
+		e.preventDefault();
+		const off = [...pickerList.querySelectorAll('input')].flatMap((b, i) => (b.checked ? [] : [i]));
+		const next = { ...stored, skip: { ...stored.skip } };
+		if (off.length) next.skip[picking.id] = { n: picking.slides, off };
+		else delete next.skip[picking.id];
+		if (!CCCStore.save(next)) {
+			pickerCount.classList.add('warn');
+			pickerCount.textContent = 'The browser could not keep this (storage is blocked).';
+			return;
+		}
+		Object.assign(stored, next);
+		picker.close();
+		render();
+		list.querySelector('[data-id="' + picking.id + '"] .tools button:last-child')?.focus();
 	});
 
 	// ------------------------------------------------------------------ the editor

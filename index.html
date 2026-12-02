@@ -46,9 +46,10 @@
 		<details class="syntax">
 			<summary>How slides are made</summary>
 			<ul>
-				<li><code># Title</code> starts a slide. Each new <code>#</code> starts the next slide; the first <code>#</code> is optional.</li>
-				<li>A <code>#</code> line alone is a title slide.</li>
+				<li><code># Title</code> starts a slide and is pinned top-left. Each new <code>#</code> starts the next slide; the first <code>#</code> is optional.</li>
+				<li>A <code>#</code> line alone is a title slide, centered.</li>
 				<li><code>- item</code> for bullets, <code>1. item</code> for a numbered list.</li>
+				<li>In any text: <code>*bold*</code>, <code>_italic_</code>, <code>~~strikethrough~~</code>, <code>`code`</code>. Put a <code>\</code> before a mark to show it as it is (<code>\*</code>).</li>
 				<li>An image next to a list goes on the left, with the text on the right. With only a title, the image is centered.</li>
 				<li>One image per slide. &ldquo;Add image&rdquo; puts it where the cursor is.</li>
 			</ul>
@@ -59,6 +60,21 @@
 		<div class="buttons">
 			<button type="button" id="editor-cancel" class="secondary">Cancel</button>
 			<button type="submit" id="editor-save" class="primary" value="save">Add to module</button>
+		</div>
+	</form>
+</dialog>
+
+<dialog id="slides-dialog" aria-labelledby="slides-title">
+	<form method="dialog" id="slides-form">
+		<h2 id="slides-title">Slides</h2>
+		<p class="hint">Untick a slide to leave it out when presenting. It stays in the module.</p>
+		<ol id="slides-list" class="slides-list"></ol>
+		<p id="slides-count" class="count" aria-live="polite"></p>
+		<div class="buttons">
+			<button type="button" id="slides-all" class="secondary small">Select all</button>
+			<span class="spacer"></span>
+			<button type="button" id="slides-cancel" class="secondary">Cancel</button>
+			<button type="submit" id="slides-save" class="primary" value="save">Save</button>
 		</div>
 	</form>
 </dialog>

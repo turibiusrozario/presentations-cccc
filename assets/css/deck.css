@@ -69,3 +69,4 @@ html:root {
 .reveal section.custom.split > img { max-height: 440px; }
 .reveal section.custom.split > div { font-size: 1em; }
 .reveal section.custom p { max-width: 1040px; }
+.reveal section.custom code { padding: 0 0.25em; border-radius: 6px; background: rgba(44, 62, 80, 0.1); font-size: 0.85em; }

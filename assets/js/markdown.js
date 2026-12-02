@@ -3,10 +3,12 @@
  *   # Title            starts a slide (each # starts the next one; # is optional for the first)
  *   - item / 1. item   bullet / numbered list
  *   ![alt](img:ID)     an image from the editor (ID is its key in `images`); a web or relative path also works
- *   anything else      a paragraph;  **bold**  *italic*
+ *   anything else      a paragraph
+ * Inside any text:  *bold*  (or **bold**)   _italic_   ~~strikethrough~~   `code`   \* \_ \~ \` for the plain character.
+ *   A mark opens at the start of a word and closes at the end of one, so snake_case and 2 * 3 * 4 are left alone.
  *
  * Layout of one slide:
- *   title only                    title slide
+ *   title only                    title slide, centred (every other title is pinned top-left)
  *   title + image                 title, image centred under it
  *   list + image                  image on the left, text on the right (the title, if any, above both)
  *   title and/or list, no image   plain slide
@@ -17,9 +19,23 @@ const CCCMarkdown = (function () {
 	'use strict';
 
 	const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-	const inline = s => esc(s)
-		.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-		.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<i>$2</i>');
+	// A mark opens before a non-space and closes after one, and sits at the edge of a word (so snake_case is left alone)
+	const BOLD2 = /(^|[^*\p{L}\p{N}])\*\*([^\s*](?:[^*]*?[^\s*])?)\*\*(?![*\p{L}\p{N}])/gu;
+	const BOLD = /(^|[^*\p{L}\p{N}])\*([^\s*](?:[^*]*?[^\s*])?)\*(?![*\p{L}\p{N}])/gu;
+	const ITALIC = /(^|[^_\p{L}\p{N}])_([^\s_](?:[^_]*?[^\s_])?)_(?![_\p{L}\p{N}])/gu;
+	const STRIKE = /(^|[^~\p{L}\p{N}])~~([^\s~](?:[^~]*?[^\s~])?)~~(?![~\p{L}\p{N}])/gu;
+	const inline = s => {
+		const kept = [];   // code and escaped characters are set aside, so no mark inside them is read
+		const keep = html => '\u0001' + (kept.push(html) - 1) + '\u0002';
+		return esc(s)
+			.replace(/`([^`]+)`/g, (_, code) => keep('<code>' + code + '</code>'))
+			.replace(/\\([\\*_~`])/g, (_, c) => keep(c))
+			.replace(BOLD2, '$1<b>$2</b>')
+			.replace(BOLD, '$1<b>$2</b>')
+			.replace(ITALIC, '$1<i>$2</i>')
+			.replace(STRIKE, '$1<s>$2</s>')
+			.replace(/\u0001(\d+)\u0002/g, (_, i) => kept[i]);
+	};
 
 	function parse(markdown) {
 		const slides = [];
@@ -67,7 +83,7 @@ const CCCMarkdown = (function () {
 		const img = src ? `<img src="${esc(src)}" alt="${esc(s.image.alt)}">` : '';
 		const hasList = s.blocks.some(b => b.type !== 'p');
 		const text = s.blocks.map(blockHTML).join('');
-		const heading = tag => (s.title ? `<${tag}>${inline(s.title)}</${tag}>` : '');
+		const heading = tag => (s.title ? `<${tag} class="slide-title">${inline(s.title)}</${tag}>` : '');
 
 		if (img && hasList) return `<section class="split custom">${heading('h2')}${img}<div>${text}</div></section>`;
 		if (img && !text) return `<section class="figure custom">${heading('h2')}${img}</section>`;
