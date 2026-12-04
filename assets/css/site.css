@@ -132,19 +132,28 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .count { min-height: 1.45em; margin: 0 0 12px; color: var(--muted); font-size: 15px; }
 .count.warn { color: var(--pomegranate); }
 .buttons { display: flex; justify-content: flex-end; gap: 10px; }
-.buttons .spacer { flex: 1; }
 
-/* ---------------------------------------------------------------- the slide picker */
-.hint { margin: -6px 0 12px; color: var(--muted); font-size: 15px; }
-.slides-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
-.slides-list label {
-	display: grid; grid-template-columns: auto 2ch 1fr; align-items: center; gap: 10px;
-	padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+/* ---------------------------------------------------------------- the slides of a module (Edit) */
+.toolbar { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 8px; }
+button.link { border: 0; background: none; padding: 4px 8px; border-radius: 6px; color: var(--belize); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+button.link:hover { background: rgba(41, 128, 185, 0.12); }
+.tools button.edit[aria-expanded="true"] { background: var(--belize); border-color: var(--belize); color: #fff; }
+
+.module > .slides { grid-column: 1 / -1; margin: 0 0 0 -4px; padding: 10px 0 0; border-top: 1px solid var(--line); }
+.slides ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.slides li {
+	display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+	padding: 4px 4px 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
 }
-.slides-list label:hover { border-color: var(--belize); }
-.slides-list input { width: 20px; height: 20px; margin: 0; accent-color: var(--greensea); }
-.slides-list .num { color: var(--muted); font-size: 15px; text-align: right; }
-.slides-list input:not(:checked) ~ .name { color: var(--muted); text-decoration: line-through; }
+.slides label { display: grid; grid-template-columns: auto 2ch 1fr; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+.slides input { width: 20px; height: 20px; margin: 0; accent-color: var(--greensea); }
+.slides .num { color: var(--muted); font-size: 15px; text-align: right; }
+.slides .name { font-size: 16px; }
+.slides li.off .name { color: var(--muted); text-decoration: line-through; }
+.slides li.off { background: transparent; }
+.slides .foot { display: flex; justify-content: flex-end; margin-top: 6px; }
+.slides .reset { min-width: 0; font-size: 14px; }
+.slides .note { min-height: 1.3em; margin: 4px 0 0; color: var(--pomegranate); font-size: 14px; }
 .meta.trimmed { color: var(--pomegranate); }
 
 @media (max-width: 520px) {

@@ -1,7 +1,7 @@
 /* present.js: builds one reveal.js deck from the modules named in the address, e.g.
  *
  *     present.html?m=introduction,story-of-tr,custom-1
- *     present.html?m=introduction~2.3,story-of-tr      (introduction without its slides 2 and 3)
+ *     present.html?m=introduction~3.1,story-of-tr      (only slides 3 then 1 of introduction)
  *
  * Each module is a folder in modules/ (see README.md): module.json + slides.html (+ its own images, css, js).
  * A custom module ("custom-N") is read from this browser's storage instead.
@@ -30,18 +30,18 @@
 	const ABSOLUTE = /^([a-z][a-z0-9+.-]*:|\/|#)/i;
 
 	const params = new URLSearchParams(location.search);
-	// "id" or "id~2.3": the module, and the (1-based) slides of it to leave out
+	// "id" (all its slides) or "id~3.1" (just those slides of it, 1-based, in that order)
 	const picks = (params.get('m') || '').split(',').filter(Boolean).map(token => {
-		const [id, off = ''] = token.split('~');
-		return { id, skip: new Set(off.split('.').filter(Boolean).map(Number)) };
+		const [id, list] = token.split('~');
+		return { id, only: list == null ? null : [...new Set(list.split('.').filter(Boolean).map(Number))] };
 	});
 
 	async function start() {
 		if (!picks.length) throw new Error('no modules chosen');
 		const store = CCCStore.load();
-		// A module with every slide left out brings nothing, not even its scripts
-		const modules = (await Promise.all(picks.map(p => load(p.id, store, p.skip)))).filter(m => m.sections.length);
-		if (!modules.length) throw new Error('every slide was switched off');
+		// A module with no slides brings nothing, not even its scripts
+		const modules = (await Promise.all(picks.map(p => load(p.id, store, p.only)))).filter(m => m.sections.length);
+		if (!modules.length) throw new Error('no slides left to show');
 
 		const slides = document.querySelector('.reveal .slides');
 		for (const m of modules) slides.append(...m.sections);
@@ -61,16 +61,17 @@
 		document.querySelector('.reveal').classList.add('ready');
 	}
 
-	const keep = skip => (el, i) => !skip.has(i + 1);
+	// All the slides, or the ones numbered in `only`, in that order
+	const pick = (all, only) => (only ? only.map(n => all[n - 1]).filter(Boolean) : all);
 
-	async function load(id, store, skip) {
+	async function load(id, store, only) {
 		if (!ID.test(id)) throw new Error('bad module name: ' + id);
 
 		const custom = store.custom.find(c => c.id === id);
 		if (custom) {
 			const t = document.createElement('template');
 			t.innerHTML = CCCMarkdown.render(custom.markdown, custom.images);
-			return { sections: [...t.content.children].filter(keep(skip)), styles: [], scripts: [], plugins: [] };
+			return { sections: pick([...t.content.children], only), styles: [], scripts: [], plugins: [] };
 		}
 
 		const base = 'modules/' + id + '/';
@@ -86,7 +87,7 @@
 			}
 		});
 		return {
-			sections: [...t.content.children].filter(el => el.tagName === 'SECTION').filter(keep(skip)),
+			sections: pick([...t.content.children].filter(el => el.tagName === 'SECTION'), only),
 			styles: (info.styles || []).map(f => base + f),
 			scripts: (info.scripts || []).map(f => base + f),
 			plugins: info.plugins || [],
